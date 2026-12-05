@@ -1,0 +1,267 @@
+/* ========================================
+   1. CORES DO SITE
+======================================== */
+
+:root {
+    --rosa-principal: #e8a6b7;
+    --rosa-claro: #fff0f4;
+    --rosa-escuro: #b85f7a;
+    --branco: #ffffff;
+
+    --texto-principal: #49333b;
+    --texto-secundario: #6b5b61;
+}
+
+
+/* ========================================
+   2. CONFIGURAÇÕES GERAIS
+======================================== */
+
+body {
+    background-color: var(--rosa-claro);
+}
+
+
+/* ========================================
+   3. NAVBAR
+======================================== */
+
+.navbar-brand {
+    color: var(--rosa-escuro);
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.navbar-brand:hover {
+    color: var(--rosa-principal);
+}
+
+.nav-link {
+    color: #555555;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--rosa-escuro);
+}
+
+
+/* ========================================
+   4. PÁGINA INICIAL - HERO
+======================================== */
+
+.hero {
+    padding: 80px 0;
+}
+
+.hero-text {
+    padding: 30px;
+}
+
+.hero-subtitle {
+    color: var(--rosa-escuro);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+}
+
+.hero-text h1 {
+    color: var(--texto-principal);
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    color: var(--texto-secundario);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+
+/* ========================================
+   5. BOTÕES
+======================================== */
+
+.btn-rosa {
+    background-color: var(--rosa-principal);
+    color: var(--branco);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    border: none;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn-rosa:hover {
+    background-color: var(--rosa-escuro);
+    color: var(--branco);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(184, 95, 122, 0.25);
+}
+
+.btn-ver-todos {
+    padding: 13px 32px;
+}
+
+
+/* ========================================
+   6. SEÇÕES E TÍTULOS
+======================================== */
+
+.secao-produtos {
+    background-color: var(--rosa-claro);
+    padding: 60px 0;
+}
+
+.titulo-produtos {
+    color: var(--texto-principal);
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.descricao-produtos {
+    color: var(--texto-secundario);
+    max-width: 600px;
+    font-size: 1.05rem;
+}
+
+
+/* ========================================
+   7. CARDS DE PRODUTOS
+======================================== */
+
+.card-produto {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(184, 95, 122, 0.14);
+}
+
+.imagem-produto {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.imagem-detalhe {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card-produto .card-title {
+    color: var(--texto-principal);
+    font-weight: bold;
+}
+
+.card-produto .card-text {
+    color: var(--texto-secundario);
+}
+
+.preco-produto {
+    color: var(--rosa-escuro);
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   8. PÁGINA DE CONTATO
+======================================== */
+
+.card-contato {
+    background-color: var(--branco);
+    border: none;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.btn-contato {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 14px 20px;
+
+    background-color: var(--rosa-claro);
+    color: var(--rosa-escuro);
+
+    border: 1px solid var(--rosa-principal);
+    border-radius: 30px;
+
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.btn-contato:hover {
+    background-color: var(--rosa-principal);
+    color: var(--branco);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(184, 95, 122, 0.2);
+}
+
+.btn-contato i {
+    font-size: 1.3rem;
+}
+
+
+/* ========================================
+   9. RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero-text {
+        padding: 15px;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .imagem-detalhe {
+        height: 300px;
+    }
+
+    .secao-produtos {
+        padding: 40px 0;
+    }
+
+    .card-contato {
+        padding: 22px;
+    }
+}

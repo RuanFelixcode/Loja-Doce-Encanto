@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Início | Doce Encanto
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Texto de apresentação -->
+            <div class="col-lg-6 hero-text">
+                <span class="hero-subtitle">
+                    FEITO COM CARINHO PARA VOCÊ
+                </span>
+
+                <h1>
+                    Momentos especiais merecem doces especiais!
+                </h1>
+
+                <p>
+                    Bolos e doces preparados com carinho
+                    para deixar seus momentos ainda mais deliciosos.
+                </p>
+
+                <a href="#produtos" class="btn btn-rosa">
+                    Conheça nossos produtos
+                </a>
+            </div>
+
+            <!-- Imagem de destaque -->
+            <div class="col-lg-6 hero-image">
+                <img
+                    src="{% static 'img/hero-bolo.jpg' %}"
+                    alt="Bolo decorado da confeitaria"
+                    class="img-fluid"
+                >
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Vitrine de produtos em destaque -->
+<section class="secao-produtos" id="produtos">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="hero-subtitle">FEITOS COM CARINHO</span>
+            <h2 class="titulo-produtos">Nossos destaques</h2>
+            <p class="descricao-produtos mx-auto">
+                Uma seleção especial de delícias preparadas para adoçar seus melhores momentos.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {% for produto in produtos %}
+
+                <div class="col-12 col-sm-6 col-lg-4">
+
+                    <div class="card card-produto h-100">
+
+                        {% if produto.imagem %}
+                            <img
+                                src="{{ produto.imagem.url }}"
+                                class="card-img-top imagem-produto"
+                                alt="{{ produto.nome_produto }}"
+                                loading="lazy"
+                            >
+                        {% endif %}
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title">
+                                {{ produto.nome_produto }}
+                            </h5>
+
+                            <p class="card-text">
+                                {{ produto.descricao|truncatewords:15 }}
+                            </p>
+
+                            <p class="preco-produto mt-auto">
+                                R$ {{ produto.preco }}
+                            </p>
+
+                            <a href="{% url 'detalhe_produto' produto.id %}" class="btn btn-rosa">
+                            Ver produto
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center">
+                    <p>Ainda não temos produtos cadastrados.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Botão para ver o catálogo completo -->
+        <div class="text-center mt-5">
+            <a href="{% url 'lista_produtos' %}" class="btn btn-rosa">
+    Ver todos os produtos
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

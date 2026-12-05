@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Encomendas | Doce Encanto{% endblock %}
+
+{% block content %}
+
+<section class="secao-produtos">
+    <div class="container">
+
+        <h1 class="titulo-produtos text-center">
+            Encomendas personalizadas
+        </h1>
+
+        <p class="text-center">
+            Tem uma ideia especial? Conte para nós como gostaria
+            do seu doce personalizado!
+        </p>
+
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-8 col-lg-6">
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% for campo in form %}
+                        <div class="mb-3">
+
+                            <label for="{{ campo.id_for_label }}" class="form-label">
+                                {{ campo.label }}
+                            </label>
+
+                            {{ campo }}
+
+                            {% if campo.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ campo.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-rosa">
+                        Enviar encomenda
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
