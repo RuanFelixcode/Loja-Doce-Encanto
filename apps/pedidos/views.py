@@ -122,7 +122,46 @@ def ver_carrinho(request):
         'carro': carro,
         'total': total,
     })
-    
+
+@require_GET
+def finalizar_pedido(request):
+    carro = request.session.get('carro', {})
+
+    if not carro:
+        return redirect('ver_carrinho')
+
+    total = Decimal('0.00')
+
+    mensagem = "Olá! Gostaria de fazer um pedido:\n\n"
+
+    for item in carro.values():
+        preco = Decimal(item['preco'])
+        quantidade = item['quantidade']
+        subtotal = preco * quantidade
+
+        total += subtotal
+
+        mensagem += (
+            f"Produto: {item['nome']}\n"
+            f"Quantidade: {quantidade}\n"
+            f"Preço unitário: R$ {preco:.2f}\n"
+            f"Subtotal: R$ {subtotal:.2f}\n\n"
+        )
+
+    mensagem += (
+        f"Total do pedido: R$ {total:.2f}\n\n"
+        "Gostaria de combinar a entrega e a forma de pagamento."
+    )
+
+    numero = ""
+
+    mensagem_codificada = quote(mensagem)
+
+    url_whatsapp = (
+        f"https://wa.me/{numero}?text={mensagem_codificada}"
+    )
+
+    return HttpResponseRedirect(url_whatsapp)    
 
 @require_http_methods(["GET", "POST"])
 def encomendas(request):

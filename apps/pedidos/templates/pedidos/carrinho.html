@@ -117,6 +117,10 @@
                         <a href="{% url 'lista_produtos' %}" class="btn btn-rosa w-100 mb-2">
                             Continuar comprando
                         </a>
+                        <a href="{% url 'finalizar_pedido' %}" class="btn btn-success w-100 mb-2" target="_blank">
+                        <i class="bi bi-whatsapp"></i>
+                        Finalizar pedido pelo WhatsApp
+                        </a>
                         <form method="POST" action="{% url 'limpar_carro' %}">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-outline-danger w-100">

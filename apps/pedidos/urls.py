@@ -15,4 +15,6 @@ urlpatterns = [
     path('aumentar/<int:id_produto>/', views.aumentar_quantidade, name='aumentar_quantidade'),
 
     path('encomendas/', views.encomendas, name='encomendas'),
+
+    path('finalizar/', views.finalizar_pedido, name='finalizar_pedido'),
 ]
